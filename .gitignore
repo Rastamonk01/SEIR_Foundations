@@ -64,3 +64,7 @@ venv/
 .env*
 !.env.example
 *.db
+
+# Never push any file with .env in its name (keep the example template)
+*.env*
+!.env.example
