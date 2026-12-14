@@ -1,26 +1,56 @@
 # Lesson 4 Notes: VPC
 
 **Person:** KA (Koffi A)
-**VPC:** `balerica-vpc-ka-vpc`, `10.182.0.0/16`, us-east-1
-**VPC ID:** `vpc-018e0cab0ab0a68e3`
-**Date:** 2026-12-04 (Australia/Adelaide)
+**VPC:** `balerica-vpc`, `10.182.0.0/16`, us-east-1
+**VPC ID:** `vpc-04975d30cfbff14fd`
+**Date:** 2026-12-12 (Australia/Adelaide)
 
 ---
 
 ## How I put each EC2 in a different public subnet
 
+I built `balerica-vpc` (`10.182.0.0/16`) in us-east-1 with `create_balerica_vpc.sh`. The script turns on DNS hostnames, creates the Internet Gateway, and creates the nine /24 subnets from my design. It gives the three public subnets a route table with `0.0.0.0/0` pointing to the Internet Gateway and turns on auto-assign public IPv4 for them. I then launched one instance into each public subnet: `balerica-public-a` in `10.182.1.0/24`, `balerica-public-b` in `10.182.2.0/24` and `balerica-public-c` in `10.182.3.0/24`, with key pair `balerica-keypair` and security group `balerica-sg-wk7`. Choosing a different subnet for each instance is what put them in us-east-1a, 1b and 1c. Each instance's web page showed a private IP inside its subnet, the matching AZ and the same VPC ID.
+
+---
+
+## Instances
+
+| Instance              | Instance ID           | Subnet                   | Private IPv4 | Public IPv4 DNS                            | AZ         |
+|-----------------------|-----------------------|--------------------------|--------------|--------------------------------------------|------------|
+| A (balerica-public-a) | `i-086719f493d4ceaad` | public-a `10.182.1.0/24` | 10.182.1.67  | ec2-3-233-238-220.compute-1.amazonaws.com  | us-east-1a |
+| B (balerica-public-b) | `i-0ce9c1e4d0c0f8e33` | public-b `10.182.2.0/24` | 10.182.2.241 | ec2-3-82-193-166.compute-1.amazonaws.com   | us-east-1b |
+| C (balerica-public-c) | `i-0ee54542acf02ac61` | public-c `10.182.3.0/24` | 10.182.3.50  | ec2-44-220-150-249.compute-1.amazonaws.com | us-east-1c |
+
+All three are t2.small.
+
+📸 Screenshot: [A](screenshots/screenshot_group/public_subnet_a.jpg), [B](screenshots/screenshot_group/public_subnet_b.jpg), [C](screenshots/screenshot_group/public_subnet_c.jpg), [running](screenshots/screenshot_group/public_subnet_a-b-c_running.jpg), [terminated](screenshots/screenshot_group/public_subnet_a-b-c_terminated.jpg).
+
+---
+
+## Cleanup
+
+1. Terminated all three instances.
+2. Removed the VPC with `delete_balerica_vpc.sh`, which saved the archived resource file `balerica-network.env.deleted.20261212T051509Z` (3:45 PM ACDT, 12 Dec).
+3. An AWS check on 13 Dec showed only the default VPC in us-east-1.
+
+---
+
+## Earlier build (4 Dec, console wizard)
+
+This was my first run, in `balerica-vpc-ka-vpc` (`vpc-018e0cab0ab0a68e3`).
+
+### How I put each EC2 in a different public subnet (console)
+
 I built my VPC `balerica-vpc-ka-vpc` (`10.182.0.0/16`) in us-east-1 with the console's **"VPC and more"** wizard, set to my design's nine /24 subnets, and confirmed that **DNS hostnames** was enabled so each instance would get a Public IPv4 DNS name. The three public subnets match my design: `public1-us-east-1a` (`10.182.1.0/24`), `public2-us-east-1b` (`10.182.2.0/24`) and `public3-us-east-1c` (`10.182.3.0/24`). They're associated with `balerica-vpc-ka-rtb-public`, whose `0.0.0.0/0` route points to the Internet Gateway `balerica-vpc-ka-igw`, which is what makes them public. The wizard doesn't turn on auto-assign public IPv4, so I enabled it on each public subnet (**Actions → Edit subnet settings → Enable auto-assign public IPv4 address**). I created the security group `balerica-web-sg` inside my VPC, because a security group from the default VPC can't be attached to an instance in another VPC. When launching each instance, I chose the placement under **Network settings → Edit**: VPC `balerica-vpc-ka-vpc`, then subnet `public1-us-east-1a` for vpc-lab-a, `public2-us-east-1b` for vpc-lab-b and `public3-us-east-1c` for vpc-lab-c, with **Auto-assign public IP: Enable** and `balerica-web-sg` selected. I pasted `seir_ec2_userdata.sh` into Advanced details → User data, waited for **2/2 checks passed**, and opened `http://<Public IPv4 DNS>` for each one. The three pages showed private IPs `10.182.1.159`, `10.182.2.163` and `10.182.3.55`, each inside its matching subnet, in us-east-1a, 1b and 1c, all with the same VPC ID, `vpc-018e0cab0ab0a68e3`.
 
-### What went wrong, and how I fixed it
+#### What went wrong, and how I fixed it
 
 - **The wizard created more than my design.** "VPC and more" added a **NAT gateway** (`balerica-vpc-ka-regional-nat`), an S3 gateway endpoint, one route table per private subnet, and an extra empty route table. A NAT gateway bills by the hour and isn't in my design, and public-subnet instances don't need it, so I deleted it and checked Elastic IPs for leftovers. Next time I'll use **"VPC only"** and build each piece myself.
 - **Auto-assign public IPv4 was off** on the wizard's public subnets, so I enabled it on all three before launching.
 - **My first security group rules were too open.** HTTP 80 and SSH 22 were both allowed from `0.0.0.0/0`. I changed both HTTP and SSH to **My IP** (a `/32`, a single address) to follow least privilege (SEC05-BP01). I kept SSH because I launched the instances with my key pair `my-vpc2`, but only my own IP can reach port 22.
 - **My first screenshot combined all three pages** with cut-off address bars, so I retook them as three separate screenshots showing the full `http://` Public IPv4 DNS.
 
----
-
-## Instances
+### Instances (console)
 
 | Instance      | Instance ID           | Subnet                  | Private IPv4 | Public IPv4 DNS                           | AZ         |
 |---------------|-----------------------|-------------------------|--------------|-------------------------------------------|------------|
@@ -30,9 +60,7 @@ I built my VPC `balerica-vpc-ka-vpc` (`10.182.0.0/16`) in us-east-1 with the con
 
 All three are t2.small running Amazon Linux 2023, with key pair `my-vpc2` and security group `balerica-web-sg` (`sg-01e821a32769cac03`): HTTP 80 and SSH 22 from My IP only.
 
----
-
-## Cleanup
+### Cleanup (console)
 
 1. Terminated all three instances (`i-063d0b7e78b931102`, `i-03a105f0980f6805c`, `i-03bdc866b1c5e3ab7`) and waited for **Terminated**.
 2. Deleted the NAT gateway `nat-1cbc4851adfe204cc` (`balerica-vpc-ka-regional-nat`). Its state shows **Deleted**.
@@ -41,6 +69,8 @@ All three are t2.small running Amazon Linux 2023, with key pair `my-vpc2` and se
 5. Confirmed that **VPC → Your VPCs** shows only one VPC: my account's **default VPC** (`vpc-0b755df40fcd9c5cc`).
 
 **Did AWS refuse anything?** No. I deleted the dependencies in order, instances first and then the NAT gateway, so by the time I deleted the VPC nothing was still using it. If I had tried to delete the VPC while instances or the NAT gateway still had network interfaces in it, AWS would have blocked it with a *DependencyViolation* error.
+
+---
 
 ## Study evidence
 

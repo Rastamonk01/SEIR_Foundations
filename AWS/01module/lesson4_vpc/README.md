@@ -23,7 +23,7 @@ SEIR_Foundations/
         └── lesson4_vpc/
             ├── screenshots/
             │   ├── maarek_section27_quiz.jpg
-            │   ├── public_subnet_a_b_c.jpg
+            │   ├── screenshot_group/public_subnet_a.jpg, _b.jpg, _c.jpg
             │   ├── binary_game_high_score.jpg
             │   └── BAM_7.1.jpg … BAM_7.7.jpg
             ├── network_architecture_KoffiA.txt
@@ -52,31 +52,31 @@ Each /24 has 256 addresses, and **251 are AWS-usable** (.4 to .254). The full pl
 
 ## Class EC2 lab in my VPC
 
-| Instance | Date (local) | Time zone          | AZ         | Public subnet (from my design) | Private IPv4 | VPC ID                | Instance ID         | Public IPv4 DNS                           | Screenshot                                                   | Terminated? |
-|----------|--------------|--------------------|------------|--------------------------------|--------------|-----------------------|---------------------|-------------------------------------------|--------------------------------------------------------------|-------------|
-| A        | 2026-12-04   | Australia/Adelaide | us-east-1a | 10.182.1.0/24                  | 10.182.1.159 | vpc-018e0cab0ab0a68e3 | i-063d0b7e78b931102 | ec2-44-223-97-167.compute-1.amazonaws.com | [`public_subnet_a.jpg`](screenshots/public_subnet_a_b_c.jpg) | Yes         |
-| B        | 2026-12-04   | Australia/Adelaide | us-east-1b | 10.182.2.0/24                  | 10.182.2.163 | vpc-018e0cab0ab0a68e3 | i-03a105f0980f6805c | ec2-44-211-152-6.compute-1.amazonaws.com  | [`public_subnet_b.jpg`](screenshots/public_subnet_a_b_c.jpg) | Yes         |
-| C        | 2026-12-04   | Australia/Adelaide | us-east-1c | 10.182.3.0/24                  | 10.182.3.55  | vpc-018e0cab0ab0a68e3 | i-03bdc866b1c5e3ab7 | ec2-52-73-0-185.compute-1.amazonaws.com   | [`public_subnet_c.jpg`](screenshots/public_subnet_a_b_c.jpg) | Yes         |
+| Instance | Date (local) | Time zone          | AZ         | Public subnet (from my design) | Private IPv4 | VPC ID                | Instance ID         | Public IPv4 DNS                            | Screenshot                                                                | Terminated? |
+|----------|--------------|--------------------|------------|--------------------------------|--------------|-----------------------|---------------------|--------------------------------------------|---------------------------------------------------------------------------|-------------|
+| A        | 2026-12-12   | Australia/Adelaide | us-east-1a | 10.182.1.0/24                  | 10.182.1.67  | vpc-04975d30cfbff14fd | i-086719f493d4ceaad | ec2-3-233-238-220.compute-1.amazonaws.com  | [`public_subnet_a.jpg`](screenshots/screenshot_group/public_subnet_a.jpg) | Yes         |
+| B        | 2026-12-12   | Australia/Adelaide | us-east-1b | 10.182.2.0/24                  | 10.182.2.241 | vpc-04975d30cfbff14fd | i-0ce9c1e4d0c0f8e33 | ec2-3-82-193-166.compute-1.amazonaws.com   | [`public_subnet_b.jpg`](screenshots/screenshot_group/public_subnet_b.jpg) | Yes         |
+| C        | 2026-12-12   | Australia/Adelaide | us-east-1c | 10.182.3.0/24                  | 10.182.3.50  | vpc-04975d30cfbff14fd | i-0ee54542acf02ac61 | ec2-44-220-150-249.compute-1.amazonaws.com | [`public_subnet_c.jpg`](screenshots/screenshot_group/public_subnet_c.jpg) | Yes         |
 
-All three instances are t2.small running Amazon Linux 2023 with `seir_ec2_userdata.sh`, launched at 10:02, 10:05 and 10:06 ACDT. All three rows share the **same VPC ID**, `vpc-018e0cab0ab0a68e3` (`balerica-vpc-ka-vpc`), and every private IP is inside the matching public /24 from my design. How I placed each instance is described in [lesson4_notes.md](lesson4_notes.md).
+All three instances are t2.small, launched at 15:21, 15:24 and 15:25 ACDT on 12 Dec with key pair `balerica-keypair` and security group `balerica-sg-wk7`. All three rows share the **same VPC ID**, `vpc-04975d30cfbff14fd`, and every private IP is inside the matching public /24 from my design. Instance list: [running](screenshots/screenshot_group/public_subnet_a-b-c_running.jpg) and [terminated](screenshots/screenshot_group/public_subnet_a-b-c_terminated.jpg). [lesson4_notes.md](lesson4_notes.md) describes how I placed each instance.
 
 ---
 
 ## Evidence checklist
 
-| Item                                                    | File                                                                                                                   | Done? |
-|---------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|-------|
-| Bahga section 2.6                                       | —                                                                                                                      | Yes   |
-| `RFC_1918_Explanation.md`                               | —                                                                                                                      | Yes   |
-| Maarek SAA Section 27                                   | [`screenshots/maarek_section27_quiz.jpg`](screenshots/maarek_section27_quiz.jpg)                                       | Yes   |
-| Subnet Mask - Explained video                           | —                                                                                                                      | Yes   |
-| Professor Messer Network+ 1.6 and 1.7                   | —                                                                                                                      | Yes   |
-| Network architecture                                    | [`network_architecture_KoffiA.txt`](network_architecture_KoffiA.txt)                                                   | Yes   |
-| Class EC2 lab in my VPC: port 80, one per public subnet | [`a, b, c (combined)`](screenshots/public_subnet_a_b_c.jpg)                                                            | Yes   |
-| EC2 instance table                                      | in this README                                                                                                         | Yes   |
-| Notes: how I put each EC2 in a different subnet         | [`lesson4_notes.md`](lesson4_notes.md)                                                                                 | Yes   |
-| Cisco Binary Game                                       | [`screenshots/binary_game_high_score.jpg`](screenshots/binary_game_high_score.jpg)                                     | Yes   |
-| Subnetting practice (20 questions)                      | [`subnetting_practice_KoffiA.txt`](subnetting_practice_KoffiA.txt)                                                     | Yes   |
+| Item                                                    | File                                                                                                                                                                      | Done? |
+|---------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|
+| Bahga section 2.6                                       | —                                                                                                                                                                         | Yes   |
+| `RFC_1918_Explanation.md`                               | —                                                                                                                                                                         | Yes   |
+| Maarek SAA Section 27                                   | [`screenshots/maarek_section27_quiz.jpg`](screenshots/maarek_section27_quiz.jpg)                                                                                          | Yes   |
+| Subnet Mask - Explained video                           | —                                                                                                                                                                         | Yes   |
+| Professor Messer Network+ 1.6 and 1.7                   | —                                                                                                                                                                         | Yes   |
+| Network architecture                                    | [`network_architecture_KoffiA.txt`](network_architecture_KoffiA.txt)                                                                                                      | Yes   |
+| Class EC2 lab in my VPC: port 80, one per public subnet | [`a`](screenshots/screenshot_group/public_subnet_a.jpg), [`b`](screenshots/screenshot_group/public_subnet_b.jpg), [`c`](screenshots/screenshot_group/public_subnet_c.jpg) | Yes   |
+| EC2 instance table                                      | in this README                                                                                                                                                            | Yes   |
+| Notes: how I put each EC2 in a different subnet         | [`lesson4_notes.md`](lesson4_notes.md)                                                                                                                                    | Yes   |
+| Cisco Binary Game                                       | [`screenshots/binary_game_high_score.jpg`](screenshots/binary_game_high_score.jpg)                                                                                        | Yes   |
+| Subnetting practice (20 questions)                      | [`subnetting_practice_KoffiA.txt`](subnetting_practice_KoffiA.txt)                                                                                                        | Yes   |
 
 - **My binary game high score:** 9500 (level 4)
 - **Subnetting practice: first-try score and the one that took longest:** 16 / 20. Longest: Q.C2
@@ -86,6 +86,10 @@ All three instances are t2.small running Amazon Linux 2023 with `seir_ec2_userda
 ---
 
 ## Cleanup
+
+**12 Dec run:** I terminated the three instances in the table above, then removed `balerica-vpc` with `delete_balerica_vpc.sh`. An AWS check on 13 Dec showed only the default VPC left in us-east-1.
+
+**4 Dec build:**
 
 I terminated all three instances, deleted the NAT gateway that the "VPC and more" wizard had added (`nat-1cbc4851adfe204cc`, now **Deleted**), and checked **EC2 → Volumes** and **Elastic IPs** (both empty). Then I deleted `balerica-vpc-ka-vpc` (`vpc-018e0cab0ab0a68e3`), which the console confirmed along with **19 other resources** (subnets, route tables, IGW, S3 endpoint and security group). **VPC → Your VPCs** now shows only my default VPC.
 

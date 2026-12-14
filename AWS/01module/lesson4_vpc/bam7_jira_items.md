@@ -3,7 +3,7 @@
 Space: **SEIR-Net_KoffiA** (Scrum, team-managed, Estimation → Story points ON)
 Plan: `10.182.0.0/16` in us-east-1 (from `network_architecture_KoffiA.txt`)
 
-Keys, statuses and points below were checked against Jira on 14 Dec 2026. Stories `SN-2` to `SN-4`, tasks `SN-5` to `SN-18` are **Done**. The epic `SN-1` and the change request `SN-19` are still **To Do**.
+Keys, statuses and points below were checked against Jira on 14 Dec 2026. All of `SN-1` to `SN-19` are **Done**.
 
 In Jira the summaries are `Epic-Net_01`, `Epic-Story_01` to `03` and `Epic-Task_01` to `13`; the full names below are in each ticket description.
 
@@ -66,7 +66,7 @@ Build my Balerica network in us-east-1 from network_architecture_KoffiA.txt: one
 ## BAM_7.3: Change request `SN-19`
 
 **Summary:** `CR: Build us-east-1 VPC 10.182.0.0/16`
-**Parent:** `SN-1` · **Label:** `change-request` · **Points:** 2 · **Due:** 1 Dec 2026 · **Link:** blocks → `SN-5` · **Status:** To Do
+**Parent:** `SN-1` · **Label:** `change-request` · **Points:** 2 · **Due:** 1 Dec 2026 · **Link:** blocks → `SN-5` · **Status:** Done
 
 **Description:**
 
@@ -107,7 +107,7 @@ RISK AND COST
 - Risk: deleting the VPC while instances still exist fails with DependencyViolation; mitigated by terminating instances first.
 
 APPROVER
-Tim Wolliston (approval pending on this ticket)
+Tim Wolliston (approved 12 Dec 2026)
 ```
 
 **Review (in the ticket comments, 13 Dec 2026):** Tim asked why the VPC is a /16 rather than a /20 or /24, and which subnet the NAT gateway sits in. I answered that the smallest VPC that keeps my layout is a /19, that I kept the class /16 for room to grow, and that my design has no NAT gateway. Tim then commented **APPROVED – Tim Wolliston – 12 Dec 2026**.
@@ -117,7 +117,7 @@ Tim Wolliston (approval pending on this ticket)
 ## BAM_7.5: Teardown ticket `SN-18`
 
 **Summary:** `Teardown: no lab VPCs left in my AWS account`
-**Parent:** `SN-1` · **Label:** `teardown` · **Due:** 1 Dec 2026 · **Points:** 1 · **Status:** Done
+**Parent:** `SN-1` · **Label:** `teardown` · **Due:** 8 Dec 2026 · **Points:** 1 · **Status:** Done
 
 **Description:**
 
