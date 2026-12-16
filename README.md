@@ -47,6 +47,31 @@ SEIR_Foundations/
 │       │   ├── lesson3_notes.md
 │       │   ├── README.md
 │       │   └── runbook.md
+│       ├── lesson4_vpc/
+│       │   ├── screenshots/
+│       │   ├── bam7_jira_items.md
+│       │   ├── check_my_vpc.py
+│       │   ├── create_balerica_vpc.sh
+│       │   ├── delete_balerica_vpc.sh
+│       │   ├── lesson4_notes.md
+│       │   ├── network_architecture_KoffiA.txt
+│       │   ├── README.md
+│       │   ├── run_vpc_to_jira.sh
+│       │   ├── runbook.md
+│       │   ├── subnetting_practice_KoffiA.txt
+│       │   └── vpc_to_jira.py
+│       ├── lesson4a_terraform/
+│       │   ├── bam8_mine/
+│       │   │   ├── screenshots/
+│       │   │   ├── 00-auth.tf
+│       │   │   └── 01-vpc.tf
+│       │   ├── class5/
+│       │   │   ├── 00-auth.tf
+│       │   │   └── 01-vpc.tf
+│       │   ├── screenshots/
+│       │   ├── lesson4a_notes.md
+│       │   ├── README.md
+│       │   └── runbook.md
 │       └── week1_tasks
 │            ├── screenshots
 │            ├── script
