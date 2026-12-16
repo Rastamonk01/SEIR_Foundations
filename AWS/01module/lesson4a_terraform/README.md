@@ -1,4 +1,4 @@
-# Lesson 4A: Catch Up, Then Terraform It
+# Lesson 4A: Lesson 4 VPC, Then Terraform It
 
 **Person:** KA (Koffi A)
 **Module 1, Lesson 4A (Week 8):** rebuild the class VPC `aws_vpc.app1` with Terraform.
