@@ -74,3 +74,14 @@ venv/
 # Never push any file with .env in its name (keep the example template)
 *.env*
 !.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Keys and AWS credential files
+*.ppk
+*.key
+*accessKeys*.csv
+rootkey.csv
+credentials
